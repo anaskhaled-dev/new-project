@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>فريش | عصائر طازجة</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Almarai:wght@400;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- الشاشة الأولى: تملا الشاشة كاملة -->
+    <div class="screen">
+      <!-- فواكه مغبّشة في الأطراف -->
+      <img
+        class="bg-fruit bg-fruit-1"
+        src="images/fruit-strawberry.png"
+        alt=""
+      />
+      <img class="bg-fruit bg-fruit-2" src="images/fruit-mint.png" alt="" />
+      <img class="bg-fruit bg-fruit-3" src="images/fruit-orange.png" alt="" />
+
+      <header class="header reveal">
+        <a href="#" class="logo" data-i18n="logo">فريش</a>
+
+        <nav class="nav">
+          <a href="#products" data-i18n="navMenu">القائمة</a>
+          <a href="#" data-i18n="navAbout">من نحن</a>
+          <a href="#contact" data-i18n="navContact">تواصل</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="lang-switch" id="langBtn" aria-label="Switch language">
+            <span class="lang-opt" data-lang="ar">ع</span>
+            <span class="lang-opt" data-lang="en">EN</span>
+          </button>
+          <button class="cart-btn" aria-label="Cart">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="9" cy="21" r="1" />
+              <circle cx="20" cy="21" r="1" />
+              <path
+                d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"
+              />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="hero" id="hero">
+        <div class="hero-text">
+          <h1 class="hero-title reveal" style="--d: 0.15s" id="heroTitle"></h1>
+          <p class="hero-desc reveal" style="--d: 0.3s" id="heroDesc"></p>
+          <a href="#products" class="btn reveal" style="--d: 0.45s">
+            <span data-i18n="cta">اطلب الآن</span>
+            <span class="btn-arrow">→</span>
+          </a>
+        </div>
+
+        <div class="hero-visual reveal" style="--d: 0.25s">
+          <div class="glow"></div>
+          <img
+            id="heroImg"
+            class="hero-img"
+            src="images/juice-strawberry.png"
+            alt=""
+          />
+          <img class="fruit fruit-1" src="images/fruit-strawberry.png" alt="" />
+          <img class="fruit fruit-2" src="images/fruit-orange.png" alt="" />
+          <img class="fruit fruit-3" src="images/fruit-mint.png" alt="" />
+          <div class="price-tag" id="heroPrice"></div>
+        </div>
+      </section>
+
+      <!-- أسهم ونقاط التنقل -->
+      <div class="slider-controls reveal" style="--d: 0.6s">
+        <button class="arrow-btn" id="prevBtn" aria-label="Previous">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+        <div class="dots" id="dots"></div>
+        <button class="arrow-btn" id="nextBtn" aria-label="Next">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- كروت المنتجات -->
+    <section class="products" id="products">
+      <h2 class="section-title" data-i18n="productsTitle">عصائرنا</h2>
+      <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <footer class="footer" id="contact">
+      <p data-i18n="footer">© 2026 فريش، عصير طازج كل يوم</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,795 @@
+/* ===== خطوطنا الخاصة (من مجلد fonts) ===== */
+@font-face {
+  font-family: "Rakkas";
+  src: url("fonts/Rakkas-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nunito";
+  src: url("fonts/Nunito-VariableFont_wght.ttf") format("truetype");
+  font-weight: 200 1000; /* خط متغير: كل السماكات في ملف واحد */
+  font-display: swap;
+}
+
+/* ===== ألوان متحركة ===== */
+@property --c1 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #d7193a;
+}
+@property --c2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #7e0a1f;
+}
+
+:root {
+  --c1: #d7193a; /* اللون الفاتح */
+  --c2: #7e0a1f; /* اللون الغامق */
+  --white: #ffffff;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1); /* دخول ناعم */
+  --ease-in: cubic-bezier(0.55, 0, 0.75, 0); /* خروج سريع */
+  --flip: 1; /* اتجاه الحركة: 1 إنجليزي، -1 عربي */
+  transition:
+    --c1 1s var(--ease),
+    --c2 1s var(--ease);
+}
+
+html[dir="rtl"] {
+  --flip: -1;
+}
+
+/* ===== أساسيات ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--c2);
+  color: var(--white);
+  font-family: "Almarai", sans-serif;
+  font-weight: 400;
+  overflow-x: hidden;
+}
+
+html[lang="en"] body {
+  font-family: "Nunito", sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+}
+
+/* ===== الشاشة الأولى (ملء الشاشة) ===== */
+.screen {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at 68% 45%, var(--c1) 0%, var(--c2) 80%);
+  overflow: hidden;
+}
+
+.header,
+.hero,
+.slider-controls {
+  width: 100%;
+  max-width: 1400px;
+  margin-inline: auto;
+}
+
+/* ===== الفواكه المغبّشة ===== */
+.bg-fruit {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  filter: blur(7px);
+  animation: float 9s ease-in-out infinite;
+}
+
+.bg-fruit-1 {
+  width: 170px;
+  top: 14%;
+  left: -40px;
+}
+
+.bg-fruit-2 {
+  width: 200px;
+  top: 58%;
+  right: -50px;
+  animation-delay: -3s;
+}
+
+.bg-fruit-3 {
+  width: 150px;
+  bottom: -40px;
+  left: 38%;
+  filter: blur(10px);
+  opacity: 0.8;
+  animation-delay: -6s;
+}
+
+/* ===== الهيدر ===== */
+.header {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 64px;
+}
+
+.logo {
+  font-family: "Rakkas", serif;
+  font-weight: 400;
+  font-size: 30px;
+}
+
+html[lang="en"] .logo {
+  font-family: "Bebas Neue", sans-serif;
+  font-weight: 400;
+  font-size: 40px;
+  letter-spacing: 1px;
+}
+
+.nav {
+  display: flex;
+  gap: 36px;
+  font-weight: 500;
+}
+
+.nav a {
+  opacity: 0.85;
+  transition: opacity 0.3s var(--ease);
+}
+
+.nav a:hover {
+  opacity: 1;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lang-btn,
+.cart-btn,
+.arrow-btn {
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  transition:
+    background 0.3s var(--ease),
+    color 0.3s var(--ease),
+    transform 0.3s var(--ease);
+}
+
+.lang-btn {
+  padding: 8px 18px;
+  font-weight: 600;
+}
+
+.cart-btn {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+
+.lang-btn:hover,
+.cart-btn:hover,
+.arrow-btn:hover {
+  background: var(--white);
+  color: var(--c2);
+}
+
+/* ===== القسم الرئيسي ===== */
+.hero {
+  --dir: 1; /* 1 = التالي، -1 = السابق (يغيره JavaScript) */
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 0 64px;
+}
+
+.hero-text {
+  flex: 1;
+  max-width: 520px;
+}
+
+.hero-title {
+  font-family: "Rakkas", serif;
+  font-weight: 400;
+  font-size: 76px;
+  line-height: 1.35;
+  margin-bottom: 20px;
+}
+
+html[lang="en"] .hero-title {
+  font-family: "Bebas Neue", sans-serif;
+  font-weight: 400;
+  font-size: 120px;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.hero-desc {
+  max-width: 420px;
+  font-size: 18px;
+  line-height: 1.9;
+  opacity: 0.88;
+  margin-bottom: 36px;
+}
+
+/* الزر الأبيض */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--white);
+  color: var(--c2);
+  padding-block: 10px;
+  padding-inline-start: 28px;
+  padding-inline-end: 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  transition:
+    transform 0.4s var(--ease),
+    box-shadow 0.4s var(--ease);
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.28);
+}
+
+.btn-arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--c1);
+  color: var(--white);
+  display: grid;
+  place-items: center;
+  transition: transform 0.4s var(--ease);
+}
+
+.btn:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+html[dir="rtl"] .btn-arrow {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .btn:hover .btn-arrow {
+  transform: scaleX(-1) translateX(4px);
+}
+
+/* ===== الكوب والفواكه ===== */
+.hero-visual {
+  flex: 1;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 520px;
+}
+
+.glow {
+  position: absolute;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.3),
+    rgba(255, 255, 255, 0) 70%
+  );
+  animation: pulse 5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    transform: scale(1.08);
+    opacity: 0.75;
+  }
+}
+
+.hero-img {
+  position: relative;
+  z-index: 1;
+  width: 360px;
+  filter: drop-shadow(0 35px 45px rgba(0, 0, 0, 0.35));
+  will-change: transform, opacity;
+}
+
+.fruit {
+  position: absolute;
+  z-index: 2;
+  filter: drop-shadow(0 15px 20px rgba(0, 0, 0, 0.25));
+  animation: float 6s ease-in-out infinite;
+  transition:
+    opacity 0.4s var(--ease),
+    scale 0.7s var(--ease);
+  will-change: transform;
+}
+
+.fruit-1 {
+  width: 90px;
+  top: 6%;
+  left: 10%;
+}
+
+.fruit-2 {
+  width: 110px;
+  bottom: 10%;
+  right: 6%;
+  animation-duration: 7s;
+  animation-delay: -2s;
+}
+
+.fruit-3 {
+  width: 80px;
+  top: 14%;
+  right: 12%;
+  animation-duration: 5.5s;
+  animation-delay: -4s;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(6deg);
+  }
+}
+
+.price-tag {
+  position: absolute;
+  z-index: 3;
+  bottom: 12%;
+  left: 10%;
+  background: var(--white);
+  color: var(--c2);
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 20px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* ===== حركة التبديل =====
+   cup-out: كل شي يطلع   |   cup-in: كل شي يدخل */
+
+/* الكوب */
+.hero.cup-out .hero-img {
+  animation: cupOut 0.45s var(--ease-in) forwards;
+}
+
+.hero.cup-in .hero-img {
+  animation: cupIn 0.9s var(--ease) both;
+}
+
+@keyframes cupOut {
+  to {
+    opacity: 0;
+    transform: translateX(calc(var(--dir) * var(--flip) * -160px))
+      rotate(calc(var(--dir) * var(--flip) * -20deg)) scale(0.8);
+    filter: blur(8px) drop-shadow(0 35px 45px rgba(0, 0, 0, 0.35));
+  }
+}
+
+@keyframes cupIn {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--dir) * var(--flip) * 160px))
+      rotate(calc(var(--dir) * var(--flip) * 20deg)) scale(0.8);
+    filter: blur(8px) drop-shadow(0 35px 45px rgba(0, 0, 0, 0.35));
+  }
+}
+
+/* النص */
+.hero.cup-out .hero-title,
+.hero.cup-out .hero-desc {
+  animation: textOut 0.35s var(--ease-in) forwards;
+}
+
+.hero.cup-out .hero-desc {
+  animation-delay: 0.05s;
+}
+
+.hero.cup-in .hero-title {
+  animation: textIn 0.8s var(--ease) both;
+}
+
+.hero.cup-in .hero-desc {
+  animation: textIn 0.8s var(--ease) 0.1s both;
+}
+
+@keyframes textOut {
+  to {
+    opacity: 0;
+    transform: translateY(-18px);
+    filter: blur(4px);
+  }
+}
+
+@keyframes textIn {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+    filter: blur(4px);
+  }
+}
+
+/* السعر */
+.hero.cup-out .price-tag {
+  animation: popOut 0.3s var(--ease-in) forwards;
+}
+
+.hero.cup-in .price-tag {
+  animation: popIn 0.7s var(--ease) 0.25s both;
+}
+
+@keyframes popOut {
+  to {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+/* الفواكه تصغر وقت التبديل */
+.hero.cup-out .fruit {
+  opacity: 0;
+  scale: 0.5;
+}
+
+/* ===== أسهم ونقاط التنقل ===== */
+.slider-controls {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 10px 64px 40px;
+}
+
+.arrow-btn {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+}
+
+.arrow-btn:hover {
+  transform: scale(1.06);
+}
+
+html[dir="rtl"] .arrow-btn svg {
+  transform: scaleX(-1);
+}
+
+.dots {
+  display: flex;
+  gap: 10px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.4);
+  transition:
+    width 0.5s var(--ease),
+    background 0.3s var(--ease);
+}
+
+.dot.active {
+  width: 34px;
+  background: var(--white);
+}
+
+/* ===== حركة الدخول أول ما تفتح الصفحة ===== */
+.reveal {
+  animation: fadeUp 1s var(--ease) backwards;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+
+/* ===== تلاشي تحويل اللغة ===== */
+.header,
+.hero,
+.slider-controls,
+.products,
+.footer {
+  transition: opacity 0.25s ease;
+}
+
+body.lang-fade .header,
+body.lang-fade .hero,
+body.lang-fade .slider-controls,
+body.lang-fade .products,
+body.lang-fade .footer {
+  opacity: 0;
+}
+
+/* ===== كروت المنتجات ===== */
+.products {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 80px 64px 40px;
+}
+
+.section-title {
+  font-family: "Rakkas", serif;
+  font-weight: 400;
+  font-size: 40px;
+  margin-bottom: 32px;
+}
+
+html[lang="en"] .section-title {
+  font-family: "Bebas Neue", sans-serif;
+  font-weight: 400;
+  font-size: 60px;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  border-radius: 28px;
+  padding: 28px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    transform 0.5s var(--ease),
+    background 0.4s var(--ease),
+    border-color 0.4s var(--ease);
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.card.active {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+.card img {
+  width: 100%;
+  max-width: 170px;
+  margin: 0 auto 16px;
+  filter: drop-shadow(0 20px 25px rgba(0, 0, 0, 0.3));
+  transition: transform 0.6s var(--ease);
+}
+
+.card:hover img {
+  transform: translateY(-6px) rotate(-4deg);
+}
+
+.card h3 {
+  font-family: "Rakkas", serif;
+  font-weight: 400;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+html[lang="en"] .card h3 {
+  font-family: "Nunito", sans-serif;
+}
+
+.card-price {
+  display: inline-block;
+  background: var(--white);
+  color: var(--card-color);
+  font-weight: 700;
+  font-size: 15px;
+  padding: 4px 14px;
+  border-radius: 999px;
+}
+
+.footer {
+  text-align: center;
+  padding: 40px 0 30px;
+  opacity: 0.7;
+}
+
+/* ===== الجوال ===== */
+@media (max-width: 900px) {
+  .header {
+    padding: 18px 20px;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+    padding: 0 20px;
+  }
+
+  .hero-title {
+    font-size: 44px;
+  }
+
+  html[lang="en"] .hero-title {
+    font-size: 76px;
+  }
+
+  .hero-desc {
+    margin-inline: auto;
+  }
+
+  .hero-visual {
+    width: 100%;
+    min-height: 340px;
+  }
+
+  .glow {
+    width: 280px;
+    height: 280px;
+  }
+
+  .hero-img {
+    width: 220px;
+  }
+
+  .price-tag {
+    font-size: 16px;
+  }
+
+  .slider-controls {
+    padding: 10px 20px 30px;
+  }
+
+  .arrow-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .bg-fruit {
+    width: 100px;
+  }
+
+  .products {
+    padding: 50px 16px 20px;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .card {
+    padding: 18px 12px;
+  }
+}
+
+/* لو الجهاز مفعّل "تقليل الحركة" */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ===== مفتاح تبديل اللغة (ع | EN) ===== */
+.lang-switch {
+  position: relative;
+  display: inline-flex;
+  direction: ltr; /* الترتيب ثابت: ع يسار، EN يمين */
+  padding: 4px;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+}
+
+/* الكبسولة البيضاء اللي تتزحلق */
+.lang-switch::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 44px;
+  height: 34px;
+  border-radius: 999px;
+  background: var(--white);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: transform 0.5s var(--ease);
+}
+
+html[lang="en"] .lang-switch::before {
+  transform: translateX(44px);
+}
+
+.lang-opt {
+  position: relative;
+  z-index: 1;
+  width: 44px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  color: var(--white);
+  transition: color 0.4s var(--ease);
+}
+
+.lang-opt[data-lang="ar"] {
+  font-family: "Rakkas", serif;
+  font-weight: 400;
+  font-size: 17px;
+  padding-bottom: 3px;
+}
+
+.lang-opt[data-lang="en"] {
+  font-family: "Nunito", sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+/* اللغة المختارة: نصها بلون الخلفية فوق الكبسولة البيضاء */
+html[lang="ar"] .lang-opt[data-lang="ar"],
+html[lang="en"] .lang-opt[data-lang="en"] {
+  color: var(--c2);
+}
+
+.lang-switch:hover {
+  border-color: var(--white);
+}
